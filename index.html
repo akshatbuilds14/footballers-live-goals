@@ -146,7 +146,7 @@ function drawPitch(p){
  p.goals.forEach((g,i)=>{
    const b=document.createElement("button");b.className="star";b.textContent="★";
    b.style.left=g.x+"%";b.style.top=g.y+"%";b.title=g.type+" vs "+g.vs+" · "+g.year;
-   b.onclick=()=>showGoal(p,i);$("pitchBox").appendChild(b);
+   b.onclick=()=>{showGoal(p,i);requestAnimationFrame(()=>$("goalDetail").scrollIntoView({behavior:"smooth",block:"start"}))};$("pitchBox").appendChild(b);
  });
 }
 
