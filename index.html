@@ -59,7 +59,21 @@ td.num,th.num{text-align:right;font-weight:700}
 tr{cursor:pointer}tr:hover td{background:#f2f6f4}
 a{color:var(--green)}
 footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px;line-height:1.6}
-@media(max-width:560px){.race-row{grid-template-columns:96px 1fr 52px}.big-num{font-size:36px}th.hide,td.hide{display:none}}
+th .short{display:none}
+@media(max-width:560px){
+.race-row{grid-template-columns:96px 1fr 52px}.big-num{font-size:36px}th.hide,td.hide{display:none}
+.wrap{padding:16px 12px 48px}
+.card{padding:16px 12px}
+table{table-layout:fixed;font-size:13px}
+th,td{padding:8px 4px;overflow-wrap:break-word}
+th{font-size:9px;letter-spacing:.4px}
+th .full{display:none}th .short{display:inline}
+th:nth-child(1){width:7%}
+th:nth-child(2){width:38%}
+th:nth-child(4){width:16%}
+th:nth-child(5){width:19%}
+th:nth-child(6){width:20%}
+}
 </style>
 </head>
 <body>
@@ -94,7 +108,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px;line-
 
 <section class="card">
 <h2>🏆 All-Time Leaderboard</h2>
-<table><thead><tr><th>#</th><th>Player</th><th class="hide">Club</th><th class="num">Club goals</th><th class="num">Country goals</th><th class="num">Total</th></tr></thead>
+<table><thead><tr><th>#</th><th>Player</th><th class="hide">Club</th><th class="num"><span class="full">Club goals</span><span class="short">Club</span></th><th class="num"><span class="full">Country goals</span><span class="short">Country</span></th><th class="num">Total</th></tr></thead>
 <tbody id="board"></tbody></table>
 <p class="note" id="boardNote">Tap a row to see that player's pitch map. Totals auto-update daily.</p>
 </section>
