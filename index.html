@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Footballers Live Goals — Career Goals Mapped on a Pitch</title>
+<meta name="description" content="Famous footballers' career goals: Ronaldo vs Messi race to 1,000, every goal mapped as a dot on the pitch, famous-goal highlights and an all-time leaderboard.">
+<style>
+:root{--bg:#eef3f1;--card:#ffffff;--ink:#17352a;--muted:#5c7268;--green:#1d6b4f;--green2:#2e9e73;--amber:#e8a33d;--coral:#e4572e;--line:#d7e2dc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#f4f8f7,#e7efec);color:var(--ink);min-height:100vh}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 60px;position:relative;z-index:1}
+header{text-align:center;padding:26px 0 8px}
+h1{font-size:clamp(28px,6vw,44px);letter-spacing:.5px}
+h1 .live{color:var(--green2)}
+.sub{color:var(--muted);margin-top:8px;font-size:15px}
+.badge{display:inline-block;margin-top:12px;background:#e2efe8;color:var(--green);border:1px solid var(--line);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:20px;box-shadow:0 4px 18px rgba(23,53,42,.06)}
+h2{font-size:20px;margin-bottom:14px}
+.race-row{display:grid;grid-template-columns:130px 1fr 64px;align-items:center;gap:10px;margin:12px 0;font-weight:600}
+.bar{height:20px;background:#e6ede9;border-radius:999px;overflow:hidden}
+.bar>div{height:100%;border-radius:999px;transition:width 1s ease}
+.race-num{font-size:22px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#f2f6f4;color:var(--ink);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer}
+.chip.active{background:var(--green2);color:#fff;border-color:var(--green2)}
+.pitch-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:18px 0 10px;flex-wrap:wrap}
+.big-num{font-size:44px;font-weight:800;color:var(--green);line-height:1}
+.pitch-head .lbl{color:var(--muted);letter-spacing:2px;font-size:12px;font-weight:700}
+.pitch-head .who{text-align:right}
+.pitch-head .who .name{font-size:22px;font-weight:800;text-transform:uppercase}
+.pitch-head .who .pos{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:1px}
+.pitch{position:relative;border-radius:14px;overflow:hidden;background:repeating-linear-gradient(180deg,#2f7d5b 0 46px,#2a7354 46px 92px)}
+.pitch::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.35),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.18),transparent 30%);pointer-events:none}
+#pitchCanvas{display:block;width:100%;height:auto}
+.star{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border:none;border-radius:50%;background:var(--coral);color:#fff;font-size:16px;cursor:pointer;z-index:3;box-shadow:0 0 0 4px rgba(228,87,46,.35);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 2px rgba(228,87,46,.5)}50%{box-shadow:0 0 0 8px rgba(228,87,46,.15)}100%{box-shadow:0 0 0 2px rgba(228,87,46,.5)}}
+.goal-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.goal-chip{border:1px solid var(--line);background:#f2f6f4;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
+.goal-chip.active{background:var(--coral);color:#fff;border-color:var(--coral)}
+.detail{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px;background:#fbfdfc}
+.detail h3{font-size:19px;text-transform:uppercase}
+.detail .meta{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:1px;margin:4px 0 8px}
+.thumb{position:relative;display:block;border-radius:12px;overflow:hidden;margin-top:12px;text-decoration:none;background:linear-gradient(135deg,#1d6b4f,#123c2d);aspect-ratio:16/9}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.thumb .play span{background:rgba(228,87,46,.95);color:#fff;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;padding-left:5px}
+.thumb .cap{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;color:#fff;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{background:#f2f6f4;border-radius:12px;padding:14px}
+.stat .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.stat .v{font-size:26px;font-weight:800;margin-top:4px}
+.note{color:var(--muted);font-size:13px;margin-top:12px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--muted);text-transform:uppercase;font-size:11px;letter-spacing:1px}
+td.num,th.num{text-align:right;font-weight:700}
+tr{cursor:pointer}tr:hover td{background:#f2f6f4}
+a{color:var(--green)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px;line-height:1.6}
+@media(max-width:560px){.race-row{grid-template-columns:96px 1fr 52px}.big-num{font-size:36px}th.hide,td.hide{display:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="wrap">
+<header>
+<h1>Footballers <span class="live">Live Goals</span> ⚽</h1>
+<p class="sub">Famous footballers' career goals — mapped on one pitch, one dot per goal.</p>
+<span class="badge">❄️ Winter edition · Data as of 23 Dec 2026</span>
+</header>
+
+<section class="card">
+<h2>🏁 The Race to 1,000</h2>
+<div id="race"></div>
+<p class="note">Official senior club + country goals. Who reaches 1,000 first?</p>
+</section>
+
+<section class="card">
+<h2>🎯 Where They Scored From</h2>
+<div class="chips" id="chips"></div>
+<div class="pitch-head">
+<div><div class="big-num" id="goalCount">0</div><div class="lbl">GOALS MAPPED</div></div>
+<div class="who"><div class="name" id="playerName"></div><div class="pos" id="playerPos"></div></div>
+</div>
+<div class="pitch" id="pitchBox"><canvas id="pitchCanvas" width="880" height="760"></canvas></div>
+<p class="note">One dot per career goal — the count is the real sourced total. Dot placement is an approximate map based on each player's style, since exact shot locations don't exist for full careers. ⭐ Tap a star for a famous goal.</p>
+<div class="goal-chips" id="goalChips"></div>
+<div class="detail" id="goalDetail" hidden></div>
+<div class="stats" id="playerStats"></div>
+<p class="note" id="playerNote"></p>
+</section>
+
+<section class="card">
+<h2>🏆 All-Time Leaderboard</h2>
+<table><thead><tr><th>#</th><th>Player</th><th class="hide">Club</th><th class="num">Club goals</th><th class="num">Country goals</th><th class="num">Total</th></tr></thead>
+<tbody id="board"></tbody></table>
+<p class="note">Tap a row to see that player's pitch map. Totals are a snapshot as of 23 Dec 2026 and don't auto-update on this page.</p>
+</section>
+
+<footer>Made by <strong>Akshat Ojha</strong> · Data as of 23 Dec 2026<br>Goal totals sourced per player (see notes above).</footer>
+</div>
+
+<script>
+const PLAYERS=[
+{name:"Cristiano Ronaldo",short:"Ronaldo",country:"Portugal",position:"Striker",club:"Al-Nassr",clubGoals:845,countryGoals:146,total:991,style:"allRound",source:"https://www.spectrum-daily.com/2026/12/footballers-scored-1000-goals.html",note:"Counts official senior club goals plus senior Portugal goals.",goals:[
+{type:"40-yard long shot",vs:"Porto",comp:"Champions League",year:2009,x:50,y:64,q:"Ronaldo 40 yard goal vs Porto 2009"},
+{type:"Bicycle kick",vs:"Juventus",comp:"Champions League",year:2018,x:62,y:20,q:"Ronaldo bicycle kick vs Juventus 2018"},
+{type:"Header (famous leap)",vs:"Sampdoria",comp:"Serie A",year:2019,x:55,y:15,q:"Ronaldo header vs Sampdoria 2019 leap"},
+{type:"Knuckleball free kick",vs:"Portsmouth",comp:"Premier League",year:2008,x:42,y:40,q:"Ronaldo free kick vs Portsmouth 2008"},
+{type:"Hat-trick free kick",vs:"Spain",comp:"World Cup",year:2018,x:45,y:36,q:"Ronaldo free kick vs Spain World Cup 2018"}]},
+{name:"Lionel Messi",short:"Messi",country:"Argentina",position:"Right wing / playmaker",club:"Inter Miami",clubGoals:811,countryGoals:126,total:937,style:"insideRight",source:"https://www.messistat.com/en",note:"Senior official club and Argentina goals only, excluding youth and friendlies.",goals:[
+{type:"Solo run",vs:"Getafe",comp:"Copa del Rey",year:2007,x:56,y:22,q:"Messi solo goal vs Getafe 2007",vid:"gwoKBi3FHvo",t:0},
+{type:"Header",vs:"Manchester United",comp:"Champions League Final",year:2009,x:60,y:17,q:"Messi header vs Manchester United 2009 final"},
+{type:"Free kick",vs:"Liverpool",comp:"Champions League Semi-final",year:2019,x:58,y:36,q:"Messi free kick vs Liverpool 2019"},
+{type:"Chip after dropping Boateng",vs:"Bayern Munich",comp:"Champions League Semi-final",year:2015,x:66,y:22,q:"Messi chip Boateng vs Bayern 2015"},
+{type:"Solo run",vs:"Athletic Bilbao",comp:"Copa del Rey Final",year:2015,x:70,y:26,q:"Messi solo goal vs Athletic Bilbao 2015 final"}]},
+{name:"Pelé",short:"Pelé",country:"Brazil",position:"Forward · 1956–1977",club:"Santos / New York Cosmos",clubGoals:679,countryGoals:83,total:762,style:"legendStriker",source:"https://socerstreams.org/all-time-scorers-list/",note:"762 official senior goals on the IFFHS top-level count; the famous 1,279 figure includes friendlies and exhibitions.",goals:[
+{type:"Volley",vs:"Sweden",comp:"World Cup Final",year:1958,x:55,y:20,q:"Pele goal vs Sweden 1958 World Cup final"},
+{type:"Header",vs:"Italy",comp:"World Cup Final",year:1970,x:52,y:16,q:"Pele header vs Italy 1970 World Cup final"},
+{type:"Solo goal",vs:"Mexico",comp:"World Cup",year:1962,x:58,y:24,q:"Pele solo goal vs Mexico 1962"}]},
+{name:"Robert Lewandowski",short:"Lewandowski",country:"Poland",position:"Striker",club:"Chicago Fire",clubGoals:640,countryGoals:92,total:732,style:"poacher",source:"https://globehour.com/how-many-goals-has-robert-lewandowski-scored/",note:"Senior official club and Poland goals, excluding early lower-league and reserve goals.",goals:[
+{type:"Four-goal night",vs:"Real Madrid",comp:"Champions League Semi-final",year:2013,x:55,y:18,q:"Lewandowski four goals vs Real Madrid 2013"},
+{type:"5 goals in 9 minutes",vs:"Wolfsburg",comp:"Bundesliga",year:2015,x:50,y:20,q:"Lewandowski 5 goals 9 minutes Wolfsburg"},
+{type:"Bicycle kick",vs:"Dynamo Kyiv",comp:"Champions League",year:2021,x:54,y:19,q:"Lewandowski bicycle kick vs Dynamo Kyiv 2021"}]},
+{name:"Harry Kane",short:"Kane",country:"England",position:"Striker",club:"Bayern Munich",clubGoals:452,countryGoals:93,total:545,style:"poacher",source:"https://socerstreams.org/harry-kane-goals-by-season/",note:"Senior club goals in all competitions plus senior England goals.",goals:[
+{type:"Curler",vs:"Chelsea",comp:"Premier League",year:2015,x:70,y:32,q:"Harry Kane goal vs Chelsea 2015"},
+{type:"Halfway-line lob",vs:"Darmstadt",comp:"Bundesliga",year:2023,x:48,y:78,q:"Harry Kane halfway line goal Darmstadt"},
+{type:"Solo curler",vs:"Arsenal",comp:"Premier League",year:2016,x:30,y:34,q:"Harry Kane goal vs Arsenal 2016"}]},
+{name:"Neymar",short:"Neymar",country:"Brazil",position:"Left wing",club:"Santos",clubGoals:383,countryGoals:80,total:463,style:"insideLeft",source:"https://footipedia.com/Footipedia/neymar-vs-mbappe-career-goals-assists-stats-compared-post52/",note:"Senior official total; the 501 figure includes youth/Olympic and friendly goals.",goals:[
+{type:"Solo run",vs:"Flamengo",comp:"Brasileirão",year:2011,x:40,y:24,q:"Neymar solo goal vs Flamengo 2011 Puskas"},
+{type:"Free kick",vs:"Paris Saint-Germain",comp:"Champions League",year:2017,x:42,y:36,q:"Neymar free kick vs PSG 2017 comeback"},
+{type:"Rainbow flick goal",vs:"Villarreal",comp:"La Liga",year:2015,x:45,y:20,q:"Neymar rainbow flick goal Villarreal 2015"}]},
+{name:"Kylian Mbappé",short:"Mbappé",country:"France",position:"Striker / left wing",club:"Real Madrid",clubGoals:392,countryGoals:67,total:459,style:"insideLeft",source:"https://socerstreams.org/kylian-mbappe-goals-explained/",note:"Senior official goals for club and country.",goals:[
+{type:"Solo run",vs:"Argentina",comp:"World Cup",year:2018,x:45,y:26,q:"Mbappe goal vs Argentina World Cup 2018"},
+{type:"Volley",vs:"Argentina",comp:"World Cup Final",year:2022,x:52,y:22,q:"Mbappe volley vs Argentina World Cup final 2022"},
+{type:"Solo goal",vs:"Real Madrid",comp:"Champions League",year:2022,x:35,y:24,q:"Mbappe goal vs Real Madrid 2022"}]},
+{name:"Mohamed Salah",short:"Salah",country:"Egypt",position:"Right wing",club:"Trabzonspor",clubGoals:331,countryGoals:70,total:401,style:"insideRight",source:"https://www.vavel.com/en/data/mohamed-salah/stats/",note:"Competitive senior club goals plus senior Egypt goals.",goals:[
+{type:"Solo run",vs:"Manchester City",comp:"Premier League",year:2021,x:66,y:26,q:"Salah solo goal vs Man City 2021"},
+{type:"Curler",vs:"Chelsea",comp:"Premier League",year:2019,x:68,y:36,q:"Salah goal vs Chelsea 2019"},
+{type:"Chip",vs:"Roma",comp:"Champions League Semi-final",year:2018,x:64,y:22,q:"Salah goal vs Roma 2018"}]},
+{name:"Erling Haaland",short:"Haaland",country:"Norway",position:"Striker",club:"Manchester City",clubGoals:318,countryGoals:68,total:386,style:"poacher",source:"https://socerstreams.org/erling-haaland-goals-by-club/",note:"Senior first-team goals only, as of 21 Dec 2026.",goals:[
+{type:"Power strike",vs:"Paris Saint-Germain",comp:"Champions League",year:2020,x:50,y:30,q:"Haaland goal vs PSG 2020 Dortmund"},
+{type:"Five-goal night",vs:"RB Leipzig",comp:"Champions League",year:2023,x:52,y:18,q:"Haaland five goals vs Leipzig 2023"},
+{type:"Hat-trick header",vs:"Manchester United",comp:"Premier League",year:2022,x:54,y:16,q:"Haaland hat trick vs Man United 2022"}]},
+{name:"Diego Maradona",short:"Maradona",country:"Argentina",position:"Playmaker · 1976–1997",club:"Napoli / Barcelona / Boca Juniors",clubGoals:311,countryGoals:34,total:345,style:"playmaker",source:"https://www.sportsadda.asia/football/features-football/diego-maradona-the-god-of-football/",note:"Senior official club goals plus 34 for Argentina; higher totals include friendlies.",goals:[
+{type:"Goal of the Century — solo run",vs:"England",comp:"World Cup Quarter-final",year:1986,x:56,y:22,q:"Maradona Goal of the Century vs England 1986"},
+{type:"Hand of God",vs:"England",comp:"World Cup Quarter-final",year:1986,x:52,y:15,q:"Maradona Hand of God vs England 1986"},
+{type:"Solo goal",vs:"Belgium",comp:"World Cup Semi-final",year:1986,x:48,y:24,q:"Maradona goal vs Belgium 1986"}]},
+{name:"Kevin De Bruyne",short:"De Bruyne",country:"Belgium",position:"Attacking midfielder",club:"Napoli",clubGoals:165,countryGoals:41,total:206,style:"playmaker",source:"https://ballondor.com/news/posts/de-bruyne-shines-for-napoli-and-further-cements-his-legacy-in-the-ballon-dor",note:"Senior competitive club goals plus senior Belgium goals.",goals:[
+{type:"Counter-attack strike",vs:"Brazil",comp:"World Cup Quarter-final",year:2018,x:60,y:34,q:"De Bruyne goal vs Brazil World Cup 2018"},
+{type:"Long-range strike",vs:"Chelsea",comp:"Premier League",year:2017,x:45,y:42,q:"De Bruyne goal vs Chelsea 2017"},
+{type:"Curler",vs:"Real Madrid",comp:"Champions League Semi-final",year:2023,x:55,y:38,q:"De Bruyne goal vs Real Madrid 2023"}]},
+{name:"Vinícius Júnior",short:"Vinícius Jr",country:"Brazil",position:"Left wing",club:"Real Madrid",clubGoals:147,countryGoals:null,total:147,style:"insideLeft",source:"https://www.fotmob.com/players/846033/vinicius-junior",note:"Senior club goals for Real Madrid and Flamengo; Brazil goals not included in this count.",goals:[
+{type:"Final winner",vs:"Liverpool",comp:"Champions League Final",year:2022,x:40,y:18,q:"Vinicius goal vs Liverpool Champions League final 2022"},
+{type:"Solo run",vs:"Manchester City",comp:"Champions League Semi-final",year:2022,x:32,y:24,q:"Vinicius solo goal vs Man City 2022"},
+{type:"Hat-trick goal",vs:"Borussia Dortmund",comp:"Champions League",year:2024,x:38,y:22,q:"Vinicius hat trick vs Dortmund 2024"}]},
+{name:"Jude Bellingham",short:"Bellingham",country:"England",position:"Attacking midfielder",club:"Real Madrid",clubGoals:81,countryGoals:14,total:95,style:"playmaker",source:"https://footipedia.com/Footipedia/bellingham-vs-musiala-career-goals-assists-stats-compared-post53/",note:"Senior official goals: 81 for clubs plus 14 for England.",goals:[
+{type:"Bicycle kick",vs:"Slovakia",comp:"Euro 2024",year:2024,x:54,y:20,q:"Bellingham bicycle kick vs Slovakia Euro 2024"},
+{type:"Late winner",vs:"Barcelona",comp:"La Liga",year:2023,x:52,y:34,q:"Bellingham goal vs Barcelona 2023"},
+{type:"Chip",vs:"Manchester City",comp:"Champions League",year:2021,x:56,y:24,q:"Bellingham goal vs Man City 2021 Dortmund"}]},
+{name:"Lamine Yamal",short:"Yamal",country:"Spain",position:"Right wing",club:"Barcelona",clubGoals:64,countryGoals:11,total:75,style:"insideRight",source:"https://goatnumbers.com/football/yamal-vs-messi/",note:"Senior official goals for Barcelona plus Spain's senior team.",goals:[
+{type:"Curler",vs:"France",comp:"Euro 2024 Semi-final",year:2024,x:72,y:38,q:"Lamine Yamal goal vs France Euro 2024"},
+{type:"Solo curler",vs:"Inter",comp:"Champions League Semi-final",year:2025,x:70,y:30,q:"Lamine Yamal goal vs Inter 2025"},
+{type:"Title-winning curler",vs:"Espanyol",comp:"La Liga",year:2025,x:68,y:34,q:"Lamine Yamal goal vs Espanyol 2025"}]}
+];
+
+const $=id=>document.getElementById(id);
+let current=1; // Messi default, like the original page
+
+function seeded(seed){let s=0;for(const c of seed)s=(s*31+c.charCodeAt(0))>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function gauss(r){return (r()+r()+r()-1.5)/1.5}
+const STYLES={poacher:{x:50,y:20,sx:13,sy:11},allRound:{x:50,y:26,sx:17,sy:16},insideRight:{x:62,y:26,sx:15,sy:15},insideLeft:{x:38,y:26,sx:15,sy:15},playmaker:{x:50,y:34,sx:18,sy:17},legendStriker:{x:50,y:22,sx:15,sy:13}};
+
+function drawPitch(p){
+ const cv=$("pitchCanvas"),ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
+ ctx.clearRect(0,0,W,H);
+ // snow dusting
+ const r0=seeded(p.name+"snow");ctx.fillStyle="rgba(255,255,255,.5)";
+ for(let i=0;i<260;i++){ctx.beginPath();ctx.arc(r0()*W,r0()*H,r0()*2.2+.6,0,7);ctx.fill()}
+ // lines
+ ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=3;
+ ctx.strokeRect(36,26,W-72,H-52);
+ ctx.strokeRect(W*.22,26,W*.56,H*.30);            // penalty box
+ ctx.strokeRect(W*.36,26,W*.28,H*.13);            // six-yard box
+ ctx.strokeRect(W*.44,8,W*.12,18);                // goal
+ ctx.beginPath();ctx.arc(W/2,H-26,W*.16,Math.PI,0);ctx.stroke(); // centre arc
+ ctx.beginPath();ctx.arc(W/2,26+H*.30,5,0,7);ctx.fillStyle="#fff";ctx.fill(); // penalty spot
+ // dots, animated count
+ const st=STYLES[p.style]||STYLES.allRound,r=seeded(p.name),pts=[];
+ for(let i=0;i<p.total;i++){
+   let x=st.x+gauss(r)*st.sx, y=st.y+gauss(r)*st.sy;
+   if(r()<0.04)y+=18+r()*26; // occasional long-range goal
+   pts.push([Math.max(4,Math.min(96,x))/100*W,Math.max(4,Math.min(96,y))/100*H]);
+ }
+ let shown=0;const step=Math.max(1,Math.ceil(p.total/70));
+ (function frame(){
+   shown=Math.min(p.total,shown+step);
+   ctx.fillStyle="rgba(232,163,61,.9)";
+   for(let i=shown-step;i<shown;i++){ctx.beginPath();ctx.arc(pts[i][0],pts[i][1],3.1,0,7);ctx.fill()}
+   $("goalCount").textContent=shown;
+   if(shown<p.total && PLAYERS[current]===p)requestAnimationFrame(frame);
+ })();
+ // stars
+ document.querySelectorAll(".star").forEach(e=>e.remove());
+ p.goals.forEach((g,i)=>{
+   const b=document.createElement("button");b.className="star";b.textContent="★";
+   b.style.left=g.x+"%";b.style.top=g.y+"%";b.title=g.type+" vs "+g.vs+" · "+g.year;
+   b.onclick=()=>showGoal(p,i);$("pitchBox").appendChild(b);
+ });
+}
+
+function showGoal(p,i){
+ const g=p.goals[i];
+ document.querySelectorAll(".goal-chip").forEach((c,j)=>c.classList.toggle("active",j===i));
+ const url=g.vid?`https://www.youtube.com/watch?v=${g.vid}&t=${g.t||0}s`:`https://www.youtube.com/results?search_query=${encodeURIComponent(g.q)}`;
+ const img=g.vid?`<img src="https://i.ytimg.com/vi/${g.vid}/hqdefault.jpg" alt="">`:"";
+ const d=$("goalDetail");d.hidden=false;
+ d.innerHTML=`<h3>⭐ ${g.type}</h3><div class="meta">vs ${g.vs} · ${g.comp} · ${g.year}</div>
+ <a class="thumb" href="${url}" target="_blank" rel="noopener">${img}<span class="play"><span>▶</span></span><span class="cap">Watch goal on YouTube</span></a>
+ <p class="note">Star sits roughly where the goal was struck from. Tap to watch it on YouTube.</p>`;
+}
+
+function select(i){
+ current=i;const p=PLAYERS[i];
+ document.querySelectorAll("#chips .chip").forEach((c,j)=>c.classList.toggle("active",j===i));
+ $("playerName").textContent=p.name;
+ $("playerPos").textContent=p.country+" · "+p.position;
+ drawPitch(p);
+ $("goalChips").innerHTML=p.goals.map((g,j)=>`<button class="goal-chip" onclick="showGoal(PLAYERS[${i}],${j})">★ ${g.type} vs ${g.vs} · ${g.year}</button>`).join("");
+ $("goalDetail").hidden=true;
+ $("playerStats").innerHTML=`
+  <div class="stat"><div class="k">Career goals</div><div class="v">${p.total}</div></div>
+  <div class="stat"><div class="k">Club goals</div><div class="v">${p.clubGoals}</div></div>
+  <div class="stat"><div class="k">Country goals</div><div class="v">${p.countryGoals??"—"}</div></div>
+  <div class="stat"><div class="k">Current club</div><div class="v" style="font-size:19px">${p.club}</div></div>`;
+ $("playerNote").innerHTML=`${p.note} <a href="${p.source}" target="_blank" rel="noopener">Source</a>`;
+}
+
+// race
+$("race").innerHTML=[PLAYERS[0],PLAYERS[1]].map((p,i)=>`
+ <div class="race-row"><span>${p.short}</span><div class="bar"><div style="width:${p.total/10}%;background:${i?"#2e9e73":"#e8a33d"}"></div></div><span class="race-num">${p.total}</span></div>`).join("");
+
+// chips + leaderboard
+$("chips").innerHTML=PLAYERS.map((p,i)=>`<button class="chip" onclick="select(${i});document.getElementById('pitchBox').scrollIntoView({behavior:'smooth',block:'center'})">${p.short}</button>`).join("");
+$("board").innerHTML=[...PLAYERS].sort((a,b)=>b.total-a.total).map((p,i)=>`
+ <tr onclick="select(${PLAYERS.indexOf(p)});window.scrollTo({top:document.getElementById('pitchBox').offsetTop-160,behavior:'smooth'})">
+ <td>${i+1}</td><td><strong>${p.name}</strong><br><span style="color:var(--muted)">${p.country}</span></td>
+ <td class="hide">${p.club}</td><td class="num">${p.clubGoals}</td><td class="num">${p.countryGoals??"—"}</td><td class="num">${p.total}</td></tr>`).join("");
+
+select(current);
+
+// falling snow
+(function(){const cv=$("snow"),ctx=cv.getContext("2d");let W,H,flakes=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+size();addEventListener("resize",size);
+for(let i=0;i<90;i++)flakes.push({x:Math.random()*2000,y:Math.random()*1200,r:Math.random()*2.4+.8,s:Math.random()*.7+.3,ph:Math.random()*7});
+(function tick(t){ctx.clearRect(0,0,W,H);ctx.fillStyle="rgba(255,255,255,.85)";
+ flakes.forEach(f=>{f.y+=f.s;f.x+=Math.sin(t/1600+f.ph)*.35;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}
+ ctx.beginPath();ctx.arc(f.x%W,f.y,f.r,0,7);ctx.fill()});
+ requestAnimationFrame(tick)})(0)})();
+</script>
+</body>
+</html>
