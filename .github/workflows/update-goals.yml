@@ -1,0 +1,39 @@
+name: Update goal totals
+
+on:
+  schedule:
+    # Daily at 02:00 UTC (07:30 IST), after most matchdays finish.
+    - cron: "0 2 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-goals
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Fetch latest goal totals from Wikipedia
+        run: node scripts/update.mjs
+
+      - name: Commit updated data (only if something changed)
+        run: |
+          if git diff --quiet -- data.json; then
+            echo "No goal changes today; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git commit -m "Auto-update goal totals ($(date -u +%F))"
+          git push
