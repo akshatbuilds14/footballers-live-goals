@@ -68,7 +68,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px;line-
 <header>
 <h1>Footballers <span class="live">Live Goals</span> ⚽</h1>
 <p class="sub">Famous footballers' career goals — mapped on one pitch, one dot per goal.</p>
-<span class="badge">❄️ Winter edition · Data as of 23 Dec 2026</span>
+<span class="badge" id="dataBadge">❄️ Winter edition · Loading latest goals…</span>
 </header>
 
 <section class="card">
@@ -96,75 +96,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px;line-
 <h2>🏆 All-Time Leaderboard</h2>
 <table><thead><tr><th>#</th><th>Player</th><th class="hide">Club</th><th class="num">Club goals</th><th class="num">Country goals</th><th class="num">Total</th></tr></thead>
 <tbody id="board"></tbody></table>
-<p class="note">Tap a row to see that player's pitch map. Totals are a snapshot as of 23 Dec 2026 and don't auto-update on this page.</p>
+<p class="note" id="boardNote">Tap a row to see that player's pitch map. Totals auto-update daily.</p>
 </section>
 
-<footer>Made by <strong>Akshat Ojha</strong> · Data as of 23 Dec 2026<br>Goal totals sourced per player (see notes above).</footer>
+<footer>Made by <strong>Akshat Ojha</strong> · <span id="footerDate">Goals auto-update daily</span><br>Goal totals sourced per player (see notes above).</footer>
 </div>
 
 <script>
-const PLAYERS=[
-{name:"Cristiano Ronaldo",short:"Ronaldo",country:"Portugal",position:"Striker",club:"Al-Nassr",clubGoals:845,countryGoals:146,total:991,style:"allRound",source:"https://www.spectrum-daily.com/2026/12/footballers-scored-1000-goals.html",note:"Counts official senior club goals plus senior Portugal goals.",goals:[
-{type:"40-yard long shot",vs:"Porto",comp:"Champions League",year:2009,x:50,y:64,q:"Ronaldo 40 yard goal vs Porto 2009"},
-{type:"Bicycle kick",vs:"Juventus",comp:"Champions League",year:2018,x:62,y:20,q:"Ronaldo bicycle kick vs Juventus 2018"},
-{type:"Header (famous leap)",vs:"Sampdoria",comp:"Serie A",year:2019,x:55,y:15,q:"Ronaldo header vs Sampdoria 2019 leap"},
-{type:"Knuckleball free kick",vs:"Portsmouth",comp:"Premier League",year:2008,x:42,y:40,q:"Ronaldo free kick vs Portsmouth 2008"},
-{type:"Hat-trick free kick",vs:"Spain",comp:"World Cup",year:2018,x:45,y:36,q:"Ronaldo free kick vs Spain World Cup 2018"}]},
-{name:"Lionel Messi",short:"Messi",country:"Argentina",position:"Right wing / playmaker",club:"Inter Miami",clubGoals:811,countryGoals:126,total:937,style:"insideRight",source:"https://www.messistat.com/en",note:"Senior official club and Argentina goals only, excluding youth and friendlies.",goals:[
-{type:"Solo run",vs:"Getafe",comp:"Copa del Rey",year:2007,x:56,y:22,q:"Messi solo goal vs Getafe 2007",vid:"gwoKBi3FHvo",t:0},
-{type:"Header",vs:"Manchester United",comp:"Champions League Final",year:2009,x:60,y:17,q:"Messi header vs Manchester United 2009 final"},
-{type:"Free kick",vs:"Liverpool",comp:"Champions League Semi-final",year:2019,x:58,y:36,q:"Messi free kick vs Liverpool 2019"},
-{type:"Chip after dropping Boateng",vs:"Bayern Munich",comp:"Champions League Semi-final",year:2015,x:66,y:22,q:"Messi chip Boateng vs Bayern 2015"},
-{type:"Solo run",vs:"Athletic Bilbao",comp:"Copa del Rey Final",year:2015,x:70,y:26,q:"Messi solo goal vs Athletic Bilbao 2015 final"}]},
-{name:"Pelé",short:"Pelé",country:"Brazil",position:"Forward · 1956–1977",club:"Santos / New York Cosmos",clubGoals:679,countryGoals:83,total:762,style:"legendStriker",source:"https://socerstreams.org/all-time-scorers-list/",note:"762 official senior goals on the IFFHS top-level count; the famous 1,279 figure includes friendlies and exhibitions.",goals:[
-{type:"Volley",vs:"Sweden",comp:"World Cup Final",year:1958,x:55,y:20,q:"Pele goal vs Sweden 1958 World Cup final"},
-{type:"Header",vs:"Italy",comp:"World Cup Final",year:1970,x:52,y:16,q:"Pele header vs Italy 1970 World Cup final"},
-{type:"Solo goal",vs:"Mexico",comp:"World Cup",year:1962,x:58,y:24,q:"Pele solo goal vs Mexico 1962"}]},
-{name:"Robert Lewandowski",short:"Lewandowski",country:"Poland",position:"Striker",club:"Chicago Fire",clubGoals:640,countryGoals:92,total:732,style:"poacher",source:"https://globehour.com/how-many-goals-has-robert-lewandowski-scored/",note:"Senior official club and Poland goals, excluding early lower-league and reserve goals.",goals:[
-{type:"Four-goal night",vs:"Real Madrid",comp:"Champions League Semi-final",year:2013,x:55,y:18,q:"Lewandowski four goals vs Real Madrid 2013"},
-{type:"5 goals in 9 minutes",vs:"Wolfsburg",comp:"Bundesliga",year:2015,x:50,y:20,q:"Lewandowski 5 goals 9 minutes Wolfsburg"},
-{type:"Bicycle kick",vs:"Dynamo Kyiv",comp:"Champions League",year:2021,x:54,y:19,q:"Lewandowski bicycle kick vs Dynamo Kyiv 2021"}]},
-{name:"Harry Kane",short:"Kane",country:"England",position:"Striker",club:"Bayern Munich",clubGoals:452,countryGoals:93,total:545,style:"poacher",source:"https://socerstreams.org/harry-kane-goals-by-season/",note:"Senior club goals in all competitions plus senior England goals.",goals:[
-{type:"Curler",vs:"Chelsea",comp:"Premier League",year:2015,x:70,y:32,q:"Harry Kane goal vs Chelsea 2015"},
-{type:"Halfway-line lob",vs:"Darmstadt",comp:"Bundesliga",year:2023,x:48,y:78,q:"Harry Kane halfway line goal Darmstadt"},
-{type:"Solo curler",vs:"Arsenal",comp:"Premier League",year:2016,x:30,y:34,q:"Harry Kane goal vs Arsenal 2016"}]},
-{name:"Neymar",short:"Neymar",country:"Brazil",position:"Left wing",club:"Santos",clubGoals:383,countryGoals:80,total:463,style:"insideLeft",source:"https://footipedia.com/Footipedia/neymar-vs-mbappe-career-goals-assists-stats-compared-post52/",note:"Senior official total; the 501 figure includes youth/Olympic and friendly goals.",goals:[
-{type:"Solo run",vs:"Flamengo",comp:"Brasileirão",year:2011,x:40,y:24,q:"Neymar solo goal vs Flamengo 2011 Puskas"},
-{type:"Free kick",vs:"Paris Saint-Germain",comp:"Champions League",year:2017,x:42,y:36,q:"Neymar free kick vs PSG 2017 comeback"},
-{type:"Rainbow flick goal",vs:"Villarreal",comp:"La Liga",year:2015,x:45,y:20,q:"Neymar rainbow flick goal Villarreal 2015"}]},
-{name:"Kylian Mbappé",short:"Mbappé",country:"France",position:"Striker / left wing",club:"Real Madrid",clubGoals:392,countryGoals:67,total:459,style:"insideLeft",source:"https://socerstreams.org/kylian-mbappe-goals-explained/",note:"Senior official goals for club and country.",goals:[
-{type:"Solo run",vs:"Argentina",comp:"World Cup",year:2018,x:45,y:26,q:"Mbappe goal vs Argentina World Cup 2018"},
-{type:"Volley",vs:"Argentina",comp:"World Cup Final",year:2022,x:52,y:22,q:"Mbappe volley vs Argentina World Cup final 2022"},
-{type:"Solo goal",vs:"Real Madrid",comp:"Champions League",year:2022,x:35,y:24,q:"Mbappe goal vs Real Madrid 2022"}]},
-{name:"Mohamed Salah",short:"Salah",country:"Egypt",position:"Right wing",club:"Trabzonspor",clubGoals:331,countryGoals:70,total:401,style:"insideRight",source:"https://www.vavel.com/en/data/mohamed-salah/stats/",note:"Competitive senior club goals plus senior Egypt goals.",goals:[
-{type:"Solo run",vs:"Manchester City",comp:"Premier League",year:2021,x:66,y:26,q:"Salah solo goal vs Man City 2021"},
-{type:"Curler",vs:"Chelsea",comp:"Premier League",year:2019,x:68,y:36,q:"Salah goal vs Chelsea 2019"},
-{type:"Chip",vs:"Roma",comp:"Champions League Semi-final",year:2018,x:64,y:22,q:"Salah goal vs Roma 2018"}]},
-{name:"Erling Haaland",short:"Haaland",country:"Norway",position:"Striker",club:"Manchester City",clubGoals:318,countryGoals:68,total:386,style:"poacher",source:"https://socerstreams.org/erling-haaland-goals-by-club/",note:"Senior first-team goals only, as of 21 Dec 2026.",goals:[
-{type:"Power strike",vs:"Paris Saint-Germain",comp:"Champions League",year:2020,x:50,y:30,q:"Haaland goal vs PSG 2020 Dortmund"},
-{type:"Five-goal night",vs:"RB Leipzig",comp:"Champions League",year:2023,x:52,y:18,q:"Haaland five goals vs Leipzig 2023"},
-{type:"Hat-trick header",vs:"Manchester United",comp:"Premier League",year:2022,x:54,y:16,q:"Haaland hat trick vs Man United 2022"}]},
-{name:"Diego Maradona",short:"Maradona",country:"Argentina",position:"Playmaker · 1976–1997",club:"Napoli / Barcelona / Boca Juniors",clubGoals:311,countryGoals:34,total:345,style:"playmaker",source:"https://www.sportsadda.asia/football/features-football/diego-maradona-the-god-of-football/",note:"Senior official club goals plus 34 for Argentina; higher totals include friendlies.",goals:[
-{type:"Goal of the Century — solo run",vs:"England",comp:"World Cup Quarter-final",year:1986,x:56,y:22,q:"Maradona Goal of the Century vs England 1986"},
-{type:"Hand of God",vs:"England",comp:"World Cup Quarter-final",year:1986,x:52,y:15,q:"Maradona Hand of God vs England 1986"},
-{type:"Solo goal",vs:"Belgium",comp:"World Cup Semi-final",year:1986,x:48,y:24,q:"Maradona goal vs Belgium 1986"}]},
-{name:"Kevin De Bruyne",short:"De Bruyne",country:"Belgium",position:"Attacking midfielder",club:"Napoli",clubGoals:165,countryGoals:41,total:206,style:"playmaker",source:"https://ballondor.com/news/posts/de-bruyne-shines-for-napoli-and-further-cements-his-legacy-in-the-ballon-dor",note:"Senior competitive club goals plus senior Belgium goals.",goals:[
-{type:"Counter-attack strike",vs:"Brazil",comp:"World Cup Quarter-final",year:2018,x:60,y:34,q:"De Bruyne goal vs Brazil World Cup 2018"},
-{type:"Long-range strike",vs:"Chelsea",comp:"Premier League",year:2017,x:45,y:42,q:"De Bruyne goal vs Chelsea 2017"},
-{type:"Curler",vs:"Real Madrid",comp:"Champions League Semi-final",year:2023,x:55,y:38,q:"De Bruyne goal vs Real Madrid 2023"}]},
-{name:"Vinícius Júnior",short:"Vinícius Jr",country:"Brazil",position:"Left wing",club:"Real Madrid",clubGoals:147,countryGoals:null,total:147,style:"insideLeft",source:"https://www.fotmob.com/players/846033/vinicius-junior",note:"Senior club goals for Real Madrid and Flamengo; Brazil goals not included in this count.",goals:[
-{type:"Final winner",vs:"Liverpool",comp:"Champions League Final",year:2022,x:40,y:18,q:"Vinicius goal vs Liverpool Champions League final 2022"},
-{type:"Solo run",vs:"Manchester City",comp:"Champions League Semi-final",year:2022,x:32,y:24,q:"Vinicius solo goal vs Man City 2022"},
-{type:"Hat-trick goal",vs:"Borussia Dortmund",comp:"Champions League",year:2024,x:38,y:22,q:"Vinicius hat trick vs Dortmund 2024"}]},
-{name:"Jude Bellingham",short:"Bellingham",country:"England",position:"Attacking midfielder",club:"Real Madrid",clubGoals:81,countryGoals:14,total:95,style:"playmaker",source:"https://footipedia.com/Footipedia/bellingham-vs-musiala-career-goals-assists-stats-compared-post53/",note:"Senior official goals: 81 for clubs plus 14 for England.",goals:[
-{type:"Bicycle kick",vs:"Slovakia",comp:"Euro 2024",year:2024,x:54,y:20,q:"Bellingham bicycle kick vs Slovakia Euro 2024"},
-{type:"Late winner",vs:"Barcelona",comp:"La Liga",year:2023,x:52,y:34,q:"Bellingham goal vs Barcelona 2023"},
-{type:"Chip",vs:"Manchester City",comp:"Champions League",year:2021,x:56,y:24,q:"Bellingham goal vs Man City 2021 Dortmund"}]},
-{name:"Lamine Yamal",short:"Yamal",country:"Spain",position:"Right wing",club:"Barcelona",clubGoals:64,countryGoals:11,total:75,style:"insideRight",source:"https://goatnumbers.com/football/yamal-vs-messi/",note:"Senior official goals for Barcelona plus Spain's senior team.",goals:[
-{type:"Curler",vs:"France",comp:"Euro 2024 Semi-final",year:2024,x:72,y:38,q:"Lamine Yamal goal vs France Euro 2024"},
-{type:"Solo curler",vs:"Inter",comp:"Champions League Semi-final",year:2025,x:70,y:30,q:"Lamine Yamal goal vs Inter 2025"},
-{type:"Title-winning curler",vs:"Espanyol",comp:"La Liga",year:2025,x:68,y:34,q:"Lamine Yamal goal vs Espanyol 2025"}]}
-];
+let PLAYERS=[];
 
 const $=id=>document.getElementById(id);
 let current=1; // Messi default, like the original page
@@ -238,6 +177,7 @@ function select(i){
  $("playerNote").innerHTML=`${p.note} <a href="${p.source}" target="_blank" rel="noopener">Source</a>`;
 }
 
+function renderAll(){
 // race
 $("race").innerHTML=[PLAYERS[0],PLAYERS[1]].map((p,i)=>`
  <div class="race-row"><span>${p.short}</span><div class="bar"><div style="width:${p.total/10}%;background:${i?"#2e9e73":"#e8a33d"}"></div></div><span class="race-num">${p.total}</span></div>`).join("");
@@ -249,7 +189,27 @@ $("board").innerHTML=[...PLAYERS].sort((a,b)=>b.total-a.total).map((p,i)=>`
  <td>${i+1}</td><td><strong>${p.name}</strong><br><span style="color:var(--muted)">${p.country}</span></td>
  <td class="hide">${p.club}</td><td class="num">${p.clubGoals}</td><td class="num">${p.countryGoals??"—"}</td><td class="num">${p.total}</td></tr>`).join("");
 
-select(current);
+ select(current);
+}
+
+async function loadData(){
+ try{
+  const res=await fetch("data.json",{cache:"no-store"});
+  if(!res.ok)throw new Error(res.status);
+  const data=await res.json();
+  PLAYERS=data.players;
+  const d=new Date(data.updatedAt+"T00:00:00Z");
+  const nice=d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+  $("dataBadge").textContent="❄️ Winter edition · Goals updated "+nice;
+  $("boardNote").textContent="Tap a row to see that player's pitch map. Totals auto-update daily · last updated "+nice+".";
+  $("footerDate").textContent="Goals updated "+nice+" · auto-updates daily";
+  renderAll();
+ }catch(e){
+  $("dataBadge").textContent="Couldn't load the latest goals — please refresh.";
+  $("race").innerHTML='<p class="note">Data failed to load. Check your connection and refresh the page.</p>';
+ }
+}
+loadData();
 
 // falling snow
 (function(){const cv=$("snow"),ctx=cv.getContext("2d");let W,H,flakes=[];

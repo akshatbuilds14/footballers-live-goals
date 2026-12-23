@@ -14,7 +14,8 @@ Famous footballers' career goals, mapped on one pitch — one dot per goal.
 
 ## Notes
 
-- Goal totals are official senior club + country goals, snapshot as of **23 Dec 2026** (sources linked on the page per player). This static page does not auto-update.
+- Goal totals are official senior club + country goals (sources linked on the page per player).
+- **Auto-update:** a GitHub Actions workflow (`.github/workflows/update-goals.yml`) runs daily at 02:00 UTC, fetches the latest totals from Wikipedia via `scripts/update.mjs`, and commits `data.json` when goals change. The page loads `data.json` at runtime, so new totals appear automatically. Only increases are ever applied — totals never go down.
 - Dot placement is an approximate, style-based map — exact shot locations don't exist for full careers. The dot *count* is the real sourced total.
 
 Made by **Akshat Ojha**.
