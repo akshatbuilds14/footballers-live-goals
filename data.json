@@ -1,834 +1,834 @@
 {
-  "updatedAt": "2026-12-23",
-  "sourceNote": "Goal totals auto-update daily via GitHub Actions from Wikipedia (List of footballers with 500 or more goals; individual career-statistics tables + infoboxes for the rest). Only increases are applied, so totals never go down.",
-  "players": [
+ "updatedAt": "2026-12-24",
+ "sourceNote": "Goal totals auto-update daily via GitHub Actions from Wikipedia (List of footballers with 500 or more goals; individual career-statistics tables + infoboxes for the rest). Only increases are applied, so totals never go down.",
+ "players": [
+  {
+   "name": "Cristiano Ronaldo",
+   "short": "Ronaldo",
+   "country": "Portugal",
+   "position": "Striker",
+   "club": "Al-Nassr",
+   "clubGoals": 846,
+   "countryGoals": 146,
+   "total": 992,
+   "style": "allRound",
+   "source": "https://www.spectrum-daily.com/2026/12/footballers-scored-1000-goals.html",
+   "note": "Counts official senior club goals plus senior Portugal goals.",
+   "goals": [
     {
-      "name": "Cristiano Ronaldo",
-      "short": "Ronaldo",
-      "country": "Portugal",
-      "position": "Striker",
-      "club": "Al-Nassr",
-      "clubGoals": 845,
-      "countryGoals": 146,
-      "total": 991,
-      "style": "allRound",
-      "source": "https://www.spectrum-daily.com/2026/12/footballers-scored-1000-goals.html",
-      "note": "Counts official senior club goals plus senior Portugal goals.",
-      "goals": [
-        {
-          "type": "40-yard long shot",
-          "vs": "Porto",
-          "comp": "Champions League",
-          "year": 2009,
-          "x": 50,
-          "y": 64,
-          "q": "Ronaldo 40 yard goal vs Porto 2009",
-          "vid": "-NpR6jO2pi0",
-          "t": 0
-        },
-        {
-          "type": "Bicycle kick",
-          "vs": "Juventus",
-          "comp": "Champions League",
-          "year": 2018,
-          "x": 62,
-          "y": 20,
-          "q": "Ronaldo bicycle kick vs Juventus 2018",
-          "vid": "pSdazqyfPtE",
-          "t": 0
-        },
-        {
-          "type": "Header (famous leap)",
-          "vs": "Sampdoria",
-          "comp": "Serie A",
-          "year": 2019,
-          "x": 55,
-          "y": 15,
-          "q": "Ronaldo header vs Sampdoria 2019 leap",
-          "vid": "AunImole9HI",
-          "t": 0
-        },
-        {
-          "type": "Knuckleball free kick",
-          "vs": "Portsmouth",
-          "comp": "Premier League",
-          "year": 2008,
-          "x": 42,
-          "y": 40,
-          "q": "Ronaldo free kick vs Portsmouth 2008",
-          "vid": "kWvbHIIqbCQ",
-          "t": 0
-        },
-        {
-          "type": "Hat-trick free kick",
-          "vs": "Spain",
-          "comp": "World Cup",
-          "year": 2018,
-          "x": 45,
-          "y": 36,
-          "q": "Ronaldo free kick vs Spain World Cup 2018",
-          "vid": "GZ42ilMaMwo",
-          "t": 0
-        }
-      ],
-      "wiki": {
-        "mode": "list500",
-        "page": "Cristiano Ronaldo"
-      },
-      "baseline": {
-        "club": 845,
-        "country": 146
-      }
+     "type": "40-yard long shot",
+     "vs": "Porto",
+     "comp": "Champions League",
+     "year": 2009,
+     "x": 50,
+     "y": 64,
+     "q": "Ronaldo 40 yard goal vs Porto 2009",
+     "vid": "-NpR6jO2pi0",
+     "t": 0
     },
     {
-      "name": "Lionel Messi",
-      "short": "Messi",
-      "country": "Argentina",
-      "position": "Right wing / playmaker",
-      "club": "Inter Miami",
-      "clubGoals": 811,
-      "countryGoals": 126,
-      "total": 937,
-      "style": "insideRight",
-      "source": "https://www.messistat.com/en",
-      "note": "Senior official club and Argentina goals only, excluding youth and friendlies.",
-      "goals": [
-        {
-          "type": "Solo run",
-          "vs": "Getafe",
-          "comp": "Copa del Rey",
-          "year": 2007,
-          "x": 56,
-          "y": 22,
-          "q": "Messi solo goal vs Getafe 2007",
-          "vid": "gwoKBi3FHvo",
-          "t": 0
-        },
-        {
-          "type": "Header",
-          "vs": "Manchester United",
-          "comp": "Champions League Final",
-          "year": 2009,
-          "x": 60,
-          "y": 17,
-          "q": "Messi header vs Manchester United 2009 final",
-          "vid": "crOBBouZbmc",
-          "t": 0
-        },
-        {
-          "type": "Free kick",
-          "vs": "Liverpool",
-          "comp": "Champions League Semi-final",
-          "year": 2019,
-          "x": 58,
-          "y": 36,
-          "q": "Messi free kick vs Liverpool 2019",
-          "vid": "0KdJDPWskVk",
-          "t": 0
-        },
-        {
-          "type": "Chip after dropping Boateng",
-          "vs": "Bayern Munich",
-          "comp": "Champions League Semi-final",
-          "year": 2015,
-          "x": 66,
-          "y": 22,
-          "q": "Messi chip Boateng vs Bayern 2015",
-          "vid": "WSD--66JHkI",
-          "t": 0
-        },
-        {
-          "type": "Solo run",
-          "vs": "Athletic Bilbao",
-          "comp": "Copa del Rey Final",
-          "year": 2015,
-          "x": 70,
-          "y": 26,
-          "q": "Messi solo goal vs Athletic Bilbao 2015 final",
-          "vid": "ISAOiSc9xU0",
-          "t": 0
-        }
-      ],
-      "wiki": {
-        "mode": "list500",
-        "page": "Lionel Messi"
-      },
-      "baseline": {
-        "club": 811,
-        "country": 126
-      }
+     "type": "Bicycle kick",
+     "vs": "Juventus",
+     "comp": "Champions League",
+     "year": 2018,
+     "x": 62,
+     "y": 20,
+     "q": "Ronaldo bicycle kick vs Juventus 2018",
+     "vid": "pSdazqyfPtE",
+     "t": 0
     },
     {
-      "name": "Pelé",
-      "short": "Pelé",
-      "country": "Brazil",
-      "position": "Forward · 1956–1977",
-      "club": "Santos / New York Cosmos",
-      "clubGoals": 679,
-      "countryGoals": 83,
-      "total": 762,
-      "style": "legendStriker",
-      "source": "https://socerstreams.org/all-time-scorers-list/",
-      "note": "762 official senior goals on the IFFHS top-level count; the famous 1,279 figure includes friendlies and exhibitions.",
-      "goals": [
-        {
-          "type": "Volley",
-          "vs": "Sweden",
-          "comp": "World Cup Final",
-          "year": 1958,
-          "x": 55,
-          "y": 20,
-          "q": "Pele goal vs Sweden 1958 World Cup final",
-          "vid": "TYNsrKtV6Mc",
-          "t": 0
-        },
-        {
-          "type": "Header",
-          "vs": "Italy",
-          "comp": "World Cup Final",
-          "year": 1970,
-          "x": 52,
-          "y": 16,
-          "q": "Pele header vs Italy 1970 World Cup final",
-          "vid": "xZRdegSdrBI",
-          "t": 0
-        },
-        {
-          "type": "Solo goal",
-          "vs": "Mexico",
-          "comp": "World Cup",
-          "year": 1962,
-          "x": 58,
-          "y": 24,
-          "q": "Pele solo goal vs Mexico 1962",
-          "vid": "Nx13PYqgIyM",
-          "t": 39
-        }
-      ],
-      "wiki": {
-        "mode": "list500",
-        "page": "Pelé"
-      },
-      "baseline": {
-        "club": 679,
-        "country": 83
-      }
+     "type": "Header (famous leap)",
+     "vs": "Sampdoria",
+     "comp": "Serie A",
+     "year": 2019,
+     "x": 55,
+     "y": 15,
+     "q": "Ronaldo header vs Sampdoria 2019 leap",
+     "vid": "AunImole9HI",
+     "t": 0
     },
     {
-      "name": "Robert Lewandowski",
-      "short": "Lewandowski",
-      "country": "Poland",
-      "position": "Striker",
-      "club": "Chicago Fire",
-      "clubGoals": 640,
-      "countryGoals": 92,
-      "total": 732,
-      "style": "poacher",
-      "source": "https://globehour.com/how-many-goals-has-robert-lewandowski-scored/",
-      "note": "Senior official club and Poland goals, excluding early lower-league and reserve goals.",
-      "goals": [
-        {
-          "type": "Four-goal night",
-          "vs": "Real Madrid",
-          "comp": "Champions League Semi-final",
-          "year": 2013,
-          "x": 55,
-          "y": 18,
-          "q": "Lewandowski four goals vs Real Madrid 2013",
-          "vid": "j_w3zzs7rC4",
-          "t": 0
-        },
-        {
-          "type": "5 goals in 9 minutes",
-          "vs": "Wolfsburg",
-          "comp": "Bundesliga",
-          "year": 2015,
-          "x": 50,
-          "y": 20,
-          "q": "Lewandowski 5 goals 9 minutes Wolfsburg",
-          "vid": "TthnLjCrMTg",
-          "t": 0
-        },
-        {
-          "type": "Bicycle kick",
-          "vs": "Dynamo Kyiv",
-          "comp": "Champions League",
-          "year": 2021,
-          "x": 54,
-          "y": 19,
-          "q": "Lewandowski bicycle kick vs Dynamo Kyiv 2021",
-          "vid": "Sj-DXqLzlnY",
-          "t": 120
-        }
-      ],
-      "wiki": {
-        "mode": "list500",
-        "page": "Robert Lewandowski"
-      },
-      "baseline": {
-        "club": 619,
-        "country": 92
-      }
+     "type": "Knuckleball free kick",
+     "vs": "Portsmouth",
+     "comp": "Premier League",
+     "year": 2008,
+     "x": 42,
+     "y": 40,
+     "q": "Ronaldo free kick vs Portsmouth 2008",
+     "vid": "kWvbHIIqbCQ",
+     "t": 0
     },
     {
-      "name": "Harry Kane",
-      "short": "Kane",
-      "country": "England",
-      "position": "Striker",
-      "club": "Bayern Munich",
-      "clubGoals": 452,
-      "countryGoals": 93,
-      "total": 545,
-      "style": "poacher",
-      "source": "https://socerstreams.org/harry-kane-goals-by-season/",
-      "note": "Senior club goals in all competitions plus senior England goals.",
-      "goals": [
-        {
-          "type": "Curler",
-          "vs": "Chelsea",
-          "comp": "Premier League",
-          "year": 2015,
-          "x": 70,
-          "y": 32,
-          "q": "Harry Kane goal vs Chelsea 2015",
-          "vid": "MASDwvg6b0Y",
-          "t": 0
-        },
-        {
-          "type": "Halfway-line lob",
-          "vs": "Darmstadt",
-          "comp": "Bundesliga",
-          "year": 2023,
-          "x": 48,
-          "y": 78,
-          "q": "Harry Kane halfway line goal Darmstadt",
-          "vid": "MaJrXe6dOcI",
-          "t": 0
-        },
-        {
-          "type": "Solo curler",
-          "vs": "Arsenal",
-          "comp": "Premier League",
-          "year": 2016,
-          "x": 30,
-          "y": 34,
-          "q": "Harry Kane goal vs Arsenal 2016",
-          "vid": "MFwMUaiN0q8",
-          "t": 0
-        }
-      ],
-      "wiki": {
-        "mode": "list500",
-        "page": "Harry Kane"
-      },
-      "baseline": {
-        "club": 436,
-        "country": 93
-      }
-    },
-    {
-      "name": "Neymar",
-      "short": "Neymar",
-      "country": "Brazil",
-      "position": "Left wing",
-      "club": "Santos",
-      "clubGoals": 383,
-      "countryGoals": 80,
-      "total": 463,
-      "style": "insideLeft",
-      "source": "https://footipedia.com/Footipedia/neymar-vs-mbappe-career-goals-assists-stats-compared-post52/",
-      "note": "Senior official total; the 501 figure includes youth/Olympic and friendly goals.",
-      "goals": [
-        {
-          "type": "Solo run",
-          "vs": "Flamengo",
-          "comp": "Brasileirão",
-          "year": 2011,
-          "x": 40,
-          "y": 24,
-          "q": "Neymar solo goal vs Flamengo 2011 Puskas",
-          "vid": "aV3W_DLMko8",
-          "t": 0
-        },
-        {
-          "type": "Free kick",
-          "vs": "Paris Saint-Germain",
-          "comp": "Champions League",
-          "year": 2017,
-          "x": 42,
-          "y": 36,
-          "q": "Neymar free kick vs PSG 2017 comeback",
-          "vid": "6BDRjkHxruA",
-          "t": 0
-        },
-        {
-          "type": "Rainbow flick goal",
-          "vs": "Villarreal",
-          "comp": "La Liga",
-          "year": 2015,
-          "x": 45,
-          "y": 20,
-          "q": "Neymar rainbow flick goal Villarreal 2015",
-          "vid": "2U73ZlhKP7A",
-          "t": 0
-        }
-      ],
-      "wiki": {
-        "mode": "player",
-        "page": "Neymar"
-      },
-      "baseline": {
-        "club": 383,
-        "country": 80
-      }
-    },
-    {
-      "name": "Kylian Mbappé",
-      "short": "Mbappé",
-      "country": "France",
-      "position": "Striker / left wing",
-      "club": "Real Madrid",
-      "clubGoals": 392,
-      "countryGoals": 67,
-      "total": 459,
-      "style": "insideLeft",
-      "source": "https://socerstreams.org/kylian-mbappe-goals-explained/",
-      "note": "Senior official goals for club and country.",
-      "goals": [
-        {
-          "type": "Solo run",
-          "vs": "Argentina",
-          "comp": "World Cup",
-          "year": 2018,
-          "x": 45,
-          "y": 26,
-          "q": "Mbappe goal vs Argentina World Cup 2018",
-          "vid": "HCC9ArbIqXE",
-          "t": 0
-        },
-        {
-          "type": "Volley",
-          "vs": "Argentina",
-          "comp": "World Cup Final",
-          "year": 2022,
-          "x": 52,
-          "y": 22,
-          "q": "Mbappe volley vs Argentina World Cup final 2022",
-          "vid": "BQRcfeWprkE",
-          "t": 0
-        },
-        {
-          "type": "Solo goal",
-          "vs": "Real Madrid",
-          "comp": "Champions League",
-          "year": 2022,
-          "x": 35,
-          "y": 24,
-          "q": "Mbappe goal vs Real Madrid 2022",
-          "vid": "Pol8VaL43go",
-          "t": 0
-        }
-      ],
-      "wiki": {
-        "mode": "player",
-        "page": "Kylian Mbappé"
-      },
-      "baseline": {
-        "club": 398,
-        "country": 67
-      }
-    },
-    {
-      "name": "Mohamed Salah",
-      "short": "Salah",
-      "country": "Egypt",
-      "position": "Right wing",
-      "club": "Trabzonspor",
-      "clubGoals": 331,
-      "countryGoals": 70,
-      "total": 401,
-      "style": "insideRight",
-      "source": "https://www.vavel.com/en/data/mohamed-salah/stats/",
-      "note": "Competitive senior club goals plus senior Egypt goals.",
-      "goals": [
-        {
-          "type": "Solo run",
-          "vs": "Manchester City",
-          "comp": "Premier League",
-          "year": 2021,
-          "x": 66,
-          "y": 26,
-          "q": "Salah solo goal vs Man City 2021",
-          "vid": "JDAllFTiiy8",
-          "t": 0
-        },
-        {
-          "type": "Curler",
-          "vs": "Chelsea",
-          "comp": "Premier League",
-          "year": 2019,
-          "x": 68,
-          "y": 36,
-          "q": "Salah goal vs Chelsea 2019",
-          "vid": "mKY-kheEhBo",
-          "t": 0
-        },
-        {
-          "type": "Chip",
-          "vs": "Roma",
-          "comp": "Champions League Semi-final",
-          "year": 2018,
-          "x": 64,
-          "y": 22,
-          "q": "Salah goal vs Roma 2018",
-          "vid": "5nFwSYsr44M",
-          "t": 0
-        }
-      ],
-      "wiki": {
-        "mode": "player",
-        "page": "Mohamed Salah"
-      },
-      "baseline": {
-        "club": 348,
-        "country": 70
-      }
-    },
-    {
-      "name": "Erling Haaland",
-      "short": "Haaland",
-      "country": "Norway",
-      "position": "Striker",
-      "club": "Manchester City",
-      "clubGoals": 318,
-      "countryGoals": 68,
-      "total": 386,
-      "style": "poacher",
-      "source": "https://socerstreams.org/erling-haaland-goals-by-club/",
-      "note": "Senior first-team goals only, as of 21 Dec 2026.",
-      "goals": [
-        {
-          "type": "Power strike",
-          "vs": "Paris Saint-Germain",
-          "comp": "Champions League",
-          "year": 2020,
-          "x": 50,
-          "y": 30,
-          "q": "Haaland goal vs PSG 2020 Dortmund",
-          "vid": "o0quqhHKLps",
-          "t": 0
-        },
-        {
-          "type": "Five-goal night",
-          "vs": "RB Leipzig",
-          "comp": "Champions League",
-          "year": 2023,
-          "x": 52,
-          "y": 18,
-          "q": "Haaland five goals vs Leipzig 2023",
-          "vid": "5B_ZXp-nil4",
-          "t": 0
-        },
-        {
-          "type": "Hat-trick header",
-          "vs": "Manchester United",
-          "comp": "Premier League",
-          "year": 2022,
-          "x": 54,
-          "y": 16,
-          "q": "Haaland hat trick vs Man United 2022",
-          "vid": "lKzSaN9xoRY",
-          "t": 0
-        }
-      ],
-      "wiki": {
-        "mode": "player",
-        "page": "Erling Haaland"
-      },
-      "baseline": {
-        "club": 338,
-        "country": 68
-      }
-    },
-    {
-      "name": "Diego Maradona",
-      "short": "Maradona",
-      "country": "Argentina",
-      "position": "Playmaker · 1976–1997",
-      "club": "Napoli / Barcelona / Boca Juniors",
-      "clubGoals": 311,
-      "countryGoals": 34,
-      "total": 345,
-      "style": "playmaker",
-      "source": "https://www.sportsadda.asia/football/features-football/diego-maradona-the-god-of-football/",
-      "note": "Senior official club goals plus 34 for Argentina; higher totals include friendlies.",
-      "goals": [
-        {
-          "type": "Goal of the Century — solo run",
-          "vs": "England",
-          "comp": "World Cup Quarter-final",
-          "year": 1986,
-          "x": 56,
-          "y": 22,
-          "q": "Maradona Goal of the Century vs England 1986",
-          "vid": "FRAbNlPS2MI",
-          "t": 400
-        },
-        {
-          "type": "Hand of God",
-          "vs": "England",
-          "comp": "World Cup Quarter-final",
-          "year": 1986,
-          "x": 52,
-          "y": 15,
-          "q": "Maradona Hand of God vs England 1986",
-          "vid": "FRAbNlPS2MI",
-          "t": 179
-        },
-        {
-          "type": "Solo goal",
-          "vs": "Belgium",
-          "comp": "World Cup Semi-final",
-          "year": 1986,
-          "x": 48,
-          "y": 24,
-          "q": "Maradona goal vs Belgium 1986",
-          "vid": "onz2-muMwKQ",
-          "t": 0
-        }
-      ],
-      "wiki": {
-        "mode": "player",
-        "page": "Diego Maradona"
-      },
-      "baseline": {
-        "club": 311,
-        "country": 34
-      }
-    },
-    {
-      "name": "Kevin De Bruyne",
-      "short": "De Bruyne",
-      "country": "Belgium",
-      "position": "Attacking midfielder",
-      "club": "Napoli",
-      "clubGoals": 165,
-      "countryGoals": 41,
-      "total": 206,
-      "style": "playmaker",
-      "source": "https://ballondor.com/news/posts/de-bruyne-shines-for-napoli-and-further-cements-his-legacy-in-the-ballon-dor",
-      "note": "Senior competitive club goals plus senior Belgium goals.",
-      "goals": [
-        {
-          "type": "Counter-attack strike",
-          "vs": "Brazil",
-          "comp": "World Cup Quarter-final",
-          "year": 2018,
-          "x": 60,
-          "y": 34,
-          "q": "De Bruyne goal vs Brazil World Cup 2018",
-          "vid": "rKn_Pncine4",
-          "t": 0
-        },
-        {
-          "type": "Long-range strike",
-          "vs": "Chelsea",
-          "comp": "Premier League",
-          "year": 2017,
-          "x": 45,
-          "y": 42,
-          "q": "De Bruyne goal vs Chelsea 2017",
-          "vid": "8Oxajl0cj4c",
-          "t": 0
-        },
-        {
-          "type": "Curler",
-          "vs": "Real Madrid",
-          "comp": "Champions League Semi-final",
-          "year": 2023,
-          "x": 55,
-          "y": 38,
-          "q": "De Bruyne goal vs Real Madrid 2023",
-          "vid": "gnfXD8CGycc",
-          "t": 0
-        }
-      ],
-      "wiki": {
-        "mode": "player",
-        "page": "Kevin De Bruyne"
-      },
-      "baseline": {
-        "club": 165,
-        "country": 41
-      }
-    },
-    {
-      "name": "Vinícius Júnior",
-      "short": "Vinícius Jr",
-      "country": "Brazil",
-      "position": "Left wing",
-      "club": "Real Madrid",
-      "clubGoals": 147,
-      "countryGoals": 19,
-      "total": 166,
-      "style": "insideLeft",
-      "source": "https://www.fotmob.com/players/846033/vinicius-junior",
-      "note": "Senior club goals for Real Madrid and Flamengo; Brazil goals not included in this count.",
-      "goals": [
-        {
-          "type": "Final winner",
-          "vs": "Liverpool",
-          "comp": "Champions League Final",
-          "year": 2022,
-          "x": 40,
-          "y": 18,
-          "q": "Vinicius goal vs Liverpool Champions League final 2022",
-          "vid": "WvdGcYJDjPk",
-          "t": 0
-        },
-        {
-          "type": "Solo run",
-          "vs": "Manchester City",
-          "comp": "Champions League Semi-final",
-          "year": 2022,
-          "x": 32,
-          "y": 24,
-          "q": "Vinicius solo goal vs Man City 2022",
-          "vid": "0bg4wvctqfg",
-          "t": 0
-        },
-        {
-          "type": "Hat-trick goal",
-          "vs": "Borussia Dortmund",
-          "comp": "Champions League",
-          "year": 2024,
-          "x": 38,
-          "y": 22,
-          "q": "Vinicius hat trick vs Dortmund 2024",
-          "vid": "6dJ-3M_yoMw",
-          "t": 0
-        }
-      ],
-      "wiki": {
-        "mode": "player",
-        "page": "Vinícius Júnior"
-      },
-      "baseline": {
-        "club": 151,
-        "country": 19
-      }
-    },
-    {
-      "name": "Jude Bellingham",
-      "short": "Bellingham",
-      "country": "England",
-      "position": "Attacking midfielder",
-      "club": "Real Madrid",
-      "clubGoals": 81,
-      "countryGoals": 14,
-      "total": 95,
-      "style": "playmaker",
-      "source": "https://footipedia.com/Footipedia/bellingham-vs-musiala-career-goals-assists-stats-compared-post53/",
-      "note": "Senior official goals: 81 for clubs plus 14 for England.",
-      "goals": [
-        {
-          "type": "Bicycle kick",
-          "vs": "Slovakia",
-          "comp": "Euro 2024",
-          "year": 2024,
-          "x": 54,
-          "y": 20,
-          "q": "Bellingham bicycle kick vs Slovakia Euro 2024",
-          "vid": "yfbTTmvIGG0",
-          "t": 0
-        },
-        {
-          "type": "Late winner",
-          "vs": "Barcelona",
-          "comp": "La Liga",
-          "year": 2023,
-          "x": 52,
-          "y": 34,
-          "q": "Bellingham goal vs Barcelona 2023",
-          "vid": "mMK0UMuHsJs",
-          "t": 0
-        },
-        {
-          "type": "Chip",
-          "vs": "Manchester City",
-          "comp": "Champions League",
-          "year": 2021,
-          "x": 56,
-          "y": 24,
-          "q": "Bellingham goal vs Man City 2021 Dortmund",
-          "vid": "aenGX8cVFo0",
-          "t": 0
-        }
-      ],
-      "wiki": {
-        "mode": "player",
-        "page": "Jude Bellingham"
-      },
-      "baseline": {
-        "club": 83,
-        "country": 14
-      }
-    },
-    {
-      "name": "Lamine Yamal",
-      "short": "Yamal",
-      "country": "Spain",
-      "position": "Right wing",
-      "club": "Barcelona",
-      "clubGoals": 64,
-      "countryGoals": 11,
-      "total": 75,
-      "style": "insideRight",
-      "source": "https://goatnumbers.com/football/yamal-vs-messi/",
-      "note": "Senior official goals for Barcelona plus Spain's senior team.",
-      "goals": [
-        {
-          "type": "Curler",
-          "vs": "France",
-          "comp": "Euro 2024 Semi-final",
-          "year": 2024,
-          "x": 72,
-          "y": 38,
-          "q": "Lamine Yamal goal vs France Euro 2024",
-          "vid": "7fq5-PfVlCg",
-          "t": 0
-        },
-        {
-          "type": "Solo curler",
-          "vs": "Inter",
-          "comp": "Champions League Semi-final",
-          "year": 2025,
-          "x": 70,
-          "y": 30,
-          "q": "Lamine Yamal goal vs Inter 2025",
-          "vid": "ykQ8pi60B_k",
-          "t": 0
-        },
-        {
-          "type": "Title-winning curler",
-          "vs": "Espanyol",
-          "comp": "La Liga",
-          "year": 2025,
-          "x": 68,
-          "y": 34,
-          "q": "Lamine Yamal goal vs Espanyol 2025",
-          "vid": "dyhfB-6_FvI",
-          "t": 0
-        }
-      ],
-      "wiki": {
-        "mode": "player",
-        "page": "Lamine Yamal"
-      },
-      "baseline": {
-        "club": 64,
-        "country": 11
-      }
+     "type": "Hat-trick free kick",
+     "vs": "Spain",
+     "comp": "World Cup",
+     "year": 2018,
+     "x": 45,
+     "y": 36,
+     "q": "Ronaldo free kick vs Spain World Cup 2018",
+     "vid": "GZ42ilMaMwo",
+     "t": 0
     }
-  ]
+   ],
+   "wiki": {
+    "mode": "list500",
+    "page": "Cristiano Ronaldo"
+   },
+   "baseline": {
+    "club": 846,
+    "country": 146
+   }
+  },
+  {
+   "name": "Lionel Messi",
+   "short": "Messi",
+   "country": "Argentina",
+   "position": "Right wing / playmaker",
+   "club": "Inter Miami",
+   "clubGoals": 811,
+   "countryGoals": 126,
+   "total": 937,
+   "style": "insideRight",
+   "source": "https://www.messistat.com/en",
+   "note": "Senior official club and Argentina goals only, excluding youth and friendlies.",
+   "goals": [
+    {
+     "type": "Solo run",
+     "vs": "Getafe",
+     "comp": "Copa del Rey",
+     "year": 2007,
+     "x": 56,
+     "y": 22,
+     "q": "Messi solo goal vs Getafe 2007",
+     "vid": "gwoKBi3FHvo",
+     "t": 0
+    },
+    {
+     "type": "Header",
+     "vs": "Manchester United",
+     "comp": "Champions League Final",
+     "year": 2009,
+     "x": 60,
+     "y": 17,
+     "q": "Messi header vs Manchester United 2009 final",
+     "vid": "crOBBouZbmc",
+     "t": 0
+    },
+    {
+     "type": "Free kick",
+     "vs": "Liverpool",
+     "comp": "Champions League Semi-final",
+     "year": 2019,
+     "x": 58,
+     "y": 36,
+     "q": "Messi free kick vs Liverpool 2019",
+     "vid": "0KdJDPWskVk",
+     "t": 0
+    },
+    {
+     "type": "Chip after dropping Boateng",
+     "vs": "Bayern Munich",
+     "comp": "Champions League Semi-final",
+     "year": 2015,
+     "x": 66,
+     "y": 22,
+     "q": "Messi chip Boateng vs Bayern 2015",
+     "vid": "WSD--66JHkI",
+     "t": 0
+    },
+    {
+     "type": "Solo run",
+     "vs": "Athletic Bilbao",
+     "comp": "Copa del Rey Final",
+     "year": 2015,
+     "x": 70,
+     "y": 26,
+     "q": "Messi solo goal vs Athletic Bilbao 2015 final",
+     "vid": "ISAOiSc9xU0",
+     "t": 0
+    }
+   ],
+   "wiki": {
+    "mode": "list500",
+    "page": "Lionel Messi"
+   },
+   "baseline": {
+    "club": 811,
+    "country": 126
+   }
+  },
+  {
+   "name": "Pelé",
+   "short": "Pelé",
+   "country": "Brazil",
+   "position": "Forward · 1956–1977",
+   "club": "Santos / New York Cosmos",
+   "clubGoals": 679,
+   "countryGoals": 83,
+   "total": 762,
+   "style": "legendStriker",
+   "source": "https://socerstreams.org/all-time-scorers-list/",
+   "note": "762 official senior goals on the IFFHS top-level count; the famous 1,279 figure includes friendlies and exhibitions.",
+   "goals": [
+    {
+     "type": "Volley",
+     "vs": "Sweden",
+     "comp": "World Cup Final",
+     "year": 1958,
+     "x": 55,
+     "y": 20,
+     "q": "Pele goal vs Sweden 1958 World Cup final",
+     "vid": "TYNsrKtV6Mc",
+     "t": 0
+    },
+    {
+     "type": "Header",
+     "vs": "Italy",
+     "comp": "World Cup Final",
+     "year": 1970,
+     "x": 52,
+     "y": 16,
+     "q": "Pele header vs Italy 1970 World Cup final",
+     "vid": "xZRdegSdrBI",
+     "t": 0
+    },
+    {
+     "type": "Solo goal",
+     "vs": "Mexico",
+     "comp": "World Cup",
+     "year": 1962,
+     "x": 58,
+     "y": 24,
+     "q": "Pele solo goal vs Mexico 1962",
+     "vid": "Nx13PYqgIyM",
+     "t": 39
+    }
+   ],
+   "wiki": {
+    "mode": "list500",
+    "page": "Pelé"
+   },
+   "baseline": {
+    "club": 679,
+    "country": 83
+   }
+  },
+  {
+   "name": "Robert Lewandowski",
+   "short": "Lewandowski",
+   "country": "Poland",
+   "position": "Striker",
+   "club": "Chicago Fire",
+   "clubGoals": 640,
+   "countryGoals": 92,
+   "total": 732,
+   "style": "poacher",
+   "source": "https://globehour.com/how-many-goals-has-robert-lewandowski-scored/",
+   "note": "Senior official club and Poland goals, excluding early lower-league and reserve goals.",
+   "goals": [
+    {
+     "type": "Four-goal night",
+     "vs": "Real Madrid",
+     "comp": "Champions League Semi-final",
+     "year": 2013,
+     "x": 55,
+     "y": 18,
+     "q": "Lewandowski four goals vs Real Madrid 2013",
+     "vid": "j_w3zzs7rC4",
+     "t": 0
+    },
+    {
+     "type": "5 goals in 9 minutes",
+     "vs": "Wolfsburg",
+     "comp": "Bundesliga",
+     "year": 2015,
+     "x": 50,
+     "y": 20,
+     "q": "Lewandowski 5 goals 9 minutes Wolfsburg",
+     "vid": "TthnLjCrMTg",
+     "t": 0
+    },
+    {
+     "type": "Bicycle kick",
+     "vs": "Dynamo Kyiv",
+     "comp": "Champions League",
+     "year": 2021,
+     "x": 54,
+     "y": 19,
+     "q": "Lewandowski bicycle kick vs Dynamo Kyiv 2021",
+     "vid": "Sj-DXqLzlnY",
+     "t": 120
+    }
+   ],
+   "wiki": {
+    "mode": "list500",
+    "page": "Robert Lewandowski"
+   },
+   "baseline": {
+    "club": 619,
+    "country": 92
+   }
+  },
+  {
+   "name": "Harry Kane",
+   "short": "Kane",
+   "country": "England",
+   "position": "Striker",
+   "club": "Bayern Munich",
+   "clubGoals": 452,
+   "countryGoals": 93,
+   "total": 545,
+   "style": "poacher",
+   "source": "https://socerstreams.org/harry-kane-goals-by-season/",
+   "note": "Senior club goals in all competitions plus senior England goals.",
+   "goals": [
+    {
+     "type": "Curler",
+     "vs": "Chelsea",
+     "comp": "Premier League",
+     "year": 2015,
+     "x": 70,
+     "y": 32,
+     "q": "Harry Kane goal vs Chelsea 2015",
+     "vid": "MASDwvg6b0Y",
+     "t": 0
+    },
+    {
+     "type": "Halfway-line lob",
+     "vs": "Darmstadt",
+     "comp": "Bundesliga",
+     "year": 2023,
+     "x": 48,
+     "y": 78,
+     "q": "Harry Kane halfway line goal Darmstadt",
+     "vid": "MaJrXe6dOcI",
+     "t": 0
+    },
+    {
+     "type": "Solo curler",
+     "vs": "Arsenal",
+     "comp": "Premier League",
+     "year": 2016,
+     "x": 30,
+     "y": 34,
+     "q": "Harry Kane goal vs Arsenal 2016",
+     "vid": "MFwMUaiN0q8",
+     "t": 0
+    }
+   ],
+   "wiki": {
+    "mode": "list500",
+    "page": "Harry Kane"
+   },
+   "baseline": {
+    "club": 436,
+    "country": 93
+   }
+  },
+  {
+   "name": "Neymar",
+   "short": "Neymar",
+   "country": "Brazil",
+   "position": "Left wing",
+   "club": "Santos",
+   "clubGoals": 383,
+   "countryGoals": 80,
+   "total": 463,
+   "style": "insideLeft",
+   "source": "https://footipedia.com/Footipedia/neymar-vs-mbappe-career-goals-assists-stats-compared-post52/",
+   "note": "Senior official total; the 501 figure includes youth/Olympic and friendly goals.",
+   "goals": [
+    {
+     "type": "Solo run",
+     "vs": "Flamengo",
+     "comp": "Brasileirão",
+     "year": 2011,
+     "x": 40,
+     "y": 24,
+     "q": "Neymar solo goal vs Flamengo 2011 Puskas",
+     "vid": "aV3W_DLMko8",
+     "t": 0
+    },
+    {
+     "type": "Free kick",
+     "vs": "Paris Saint-Germain",
+     "comp": "Champions League",
+     "year": 2017,
+     "x": 42,
+     "y": 36,
+     "q": "Neymar free kick vs PSG 2017 comeback",
+     "vid": "6BDRjkHxruA",
+     "t": 0
+    },
+    {
+     "type": "Rainbow flick goal",
+     "vs": "Villarreal",
+     "comp": "La Liga",
+     "year": 2015,
+     "x": 45,
+     "y": 20,
+     "q": "Neymar rainbow flick goal Villarreal 2015",
+     "vid": "2U73ZlhKP7A",
+     "t": 0
+    }
+   ],
+   "wiki": {
+    "mode": "player",
+    "page": "Neymar"
+   },
+   "baseline": {
+    "club": 383,
+    "country": 80
+   }
+  },
+  {
+   "name": "Kylian Mbappé",
+   "short": "Mbappé",
+   "country": "France",
+   "position": "Striker / left wing",
+   "club": "Real Madrid",
+   "clubGoals": 392,
+   "countryGoals": 67,
+   "total": 459,
+   "style": "insideLeft",
+   "source": "https://socerstreams.org/kylian-mbappe-goals-explained/",
+   "note": "Senior official goals for club and country.",
+   "goals": [
+    {
+     "type": "Solo run",
+     "vs": "Argentina",
+     "comp": "World Cup",
+     "year": 2018,
+     "x": 45,
+     "y": 26,
+     "q": "Mbappe goal vs Argentina World Cup 2018",
+     "vid": "HCC9ArbIqXE",
+     "t": 0
+    },
+    {
+     "type": "Volley",
+     "vs": "Argentina",
+     "comp": "World Cup Final",
+     "year": 2022,
+     "x": 52,
+     "y": 22,
+     "q": "Mbappe volley vs Argentina World Cup final 2022",
+     "vid": "BQRcfeWprkE",
+     "t": 0
+    },
+    {
+     "type": "Solo goal",
+     "vs": "Real Madrid",
+     "comp": "Champions League",
+     "year": 2022,
+     "x": 35,
+     "y": 24,
+     "q": "Mbappe goal vs Real Madrid 2022",
+     "vid": "Pol8VaL43go",
+     "t": 0
+    }
+   ],
+   "wiki": {
+    "mode": "player",
+    "page": "Kylian Mbappé"
+   },
+   "baseline": {
+    "club": 398,
+    "country": 67
+   }
+  },
+  {
+   "name": "Mohamed Salah",
+   "short": "Salah",
+   "country": "Egypt",
+   "position": "Right wing",
+   "club": "Trabzonspor",
+   "clubGoals": 331,
+   "countryGoals": 70,
+   "total": 401,
+   "style": "insideRight",
+   "source": "https://www.vavel.com/en/data/mohamed-salah/stats/",
+   "note": "Competitive senior club goals plus senior Egypt goals.",
+   "goals": [
+    {
+     "type": "Solo run",
+     "vs": "Manchester City",
+     "comp": "Premier League",
+     "year": 2021,
+     "x": 66,
+     "y": 26,
+     "q": "Salah solo goal vs Man City 2021",
+     "vid": "JDAllFTiiy8",
+     "t": 0
+    },
+    {
+     "type": "Curler",
+     "vs": "Chelsea",
+     "comp": "Premier League",
+     "year": 2019,
+     "x": 68,
+     "y": 36,
+     "q": "Salah goal vs Chelsea 2019",
+     "vid": "mKY-kheEhBo",
+     "t": 0
+    },
+    {
+     "type": "Chip",
+     "vs": "Roma",
+     "comp": "Champions League Semi-final",
+     "year": 2018,
+     "x": 64,
+     "y": 22,
+     "q": "Salah goal vs Roma 2018",
+     "vid": "5nFwSYsr44M",
+     "t": 0
+    }
+   ],
+   "wiki": {
+    "mode": "player",
+    "page": "Mohamed Salah"
+   },
+   "baseline": {
+    "club": 348,
+    "country": 70
+   }
+  },
+  {
+   "name": "Erling Haaland",
+   "short": "Haaland",
+   "country": "Norway",
+   "position": "Striker",
+   "club": "Manchester City",
+   "clubGoals": 318,
+   "countryGoals": 68,
+   "total": 386,
+   "style": "poacher",
+   "source": "https://socerstreams.org/erling-haaland-goals-by-club/",
+   "note": "Senior first-team goals only, as of 21 Dec 2026.",
+   "goals": [
+    {
+     "type": "Power strike",
+     "vs": "Paris Saint-Germain",
+     "comp": "Champions League",
+     "year": 2020,
+     "x": 50,
+     "y": 30,
+     "q": "Haaland goal vs PSG 2020 Dortmund",
+     "vid": "o0quqhHKLps",
+     "t": 0
+    },
+    {
+     "type": "Five-goal night",
+     "vs": "RB Leipzig",
+     "comp": "Champions League",
+     "year": 2023,
+     "x": 52,
+     "y": 18,
+     "q": "Haaland five goals vs Leipzig 2023",
+     "vid": "5B_ZXp-nil4",
+     "t": 0
+    },
+    {
+     "type": "Hat-trick header",
+     "vs": "Manchester United",
+     "comp": "Premier League",
+     "year": 2022,
+     "x": 54,
+     "y": 16,
+     "q": "Haaland hat trick vs Man United 2022",
+     "vid": "lKzSaN9xoRY",
+     "t": 0
+    }
+   ],
+   "wiki": {
+    "mode": "player",
+    "page": "Erling Haaland"
+   },
+   "baseline": {
+    "club": 338,
+    "country": 68
+   }
+  },
+  {
+   "name": "Diego Maradona",
+   "short": "Maradona",
+   "country": "Argentina",
+   "position": "Playmaker · 1976–1997",
+   "club": "Napoli / Barcelona / Boca Juniors",
+   "clubGoals": 311,
+   "countryGoals": 34,
+   "total": 345,
+   "style": "playmaker",
+   "source": "https://www.sportsadda.asia/football/features-football/diego-maradona-the-god-of-football/",
+   "note": "Senior official club goals plus 34 for Argentina; higher totals include friendlies.",
+   "goals": [
+    {
+     "type": "Goal of the Century — solo run",
+     "vs": "England",
+     "comp": "World Cup Quarter-final",
+     "year": 1986,
+     "x": 56,
+     "y": 22,
+     "q": "Maradona Goal of the Century vs England 1986",
+     "vid": "FRAbNlPS2MI",
+     "t": 400
+    },
+    {
+     "type": "Hand of God",
+     "vs": "England",
+     "comp": "World Cup Quarter-final",
+     "year": 1986,
+     "x": 52,
+     "y": 15,
+     "q": "Maradona Hand of God vs England 1986",
+     "vid": "FRAbNlPS2MI",
+     "t": 179
+    },
+    {
+     "type": "Solo goal",
+     "vs": "Belgium",
+     "comp": "World Cup Semi-final",
+     "year": 1986,
+     "x": 48,
+     "y": 24,
+     "q": "Maradona goal vs Belgium 1986",
+     "vid": "onz2-muMwKQ",
+     "t": 0
+    }
+   ],
+   "wiki": {
+    "mode": "player",
+    "page": "Diego Maradona"
+   },
+   "baseline": {
+    "club": 311,
+    "country": 34
+   }
+  },
+  {
+   "name": "Kevin De Bruyne",
+   "short": "De Bruyne",
+   "country": "Belgium",
+   "position": "Attacking midfielder",
+   "club": "Napoli",
+   "clubGoals": 165,
+   "countryGoals": 41,
+   "total": 206,
+   "style": "playmaker",
+   "source": "https://ballondor.com/news/posts/de-bruyne-shines-for-napoli-and-further-cements-his-legacy-in-the-ballon-dor",
+   "note": "Senior competitive club goals plus senior Belgium goals.",
+   "goals": [
+    {
+     "type": "Counter-attack strike",
+     "vs": "Brazil",
+     "comp": "World Cup Quarter-final",
+     "year": 2018,
+     "x": 60,
+     "y": 34,
+     "q": "De Bruyne goal vs Brazil World Cup 2018",
+     "vid": "rKn_Pncine4",
+     "t": 0
+    },
+    {
+     "type": "Long-range strike",
+     "vs": "Chelsea",
+     "comp": "Premier League",
+     "year": 2017,
+     "x": 45,
+     "y": 42,
+     "q": "De Bruyne goal vs Chelsea 2017",
+     "vid": "8Oxajl0cj4c",
+     "t": 0
+    },
+    {
+     "type": "Curler",
+     "vs": "Real Madrid",
+     "comp": "Champions League Semi-final",
+     "year": 2023,
+     "x": 55,
+     "y": 38,
+     "q": "De Bruyne goal vs Real Madrid 2023",
+     "vid": "gnfXD8CGycc",
+     "t": 0
+    }
+   ],
+   "wiki": {
+    "mode": "player",
+    "page": "Kevin De Bruyne"
+   },
+   "baseline": {
+    "club": 165,
+    "country": 41
+   }
+  },
+  {
+   "name": "Vinícius Júnior",
+   "short": "Vinícius Jr",
+   "country": "Brazil",
+   "position": "Left wing",
+   "club": "Real Madrid",
+   "clubGoals": 147,
+   "countryGoals": 19,
+   "total": 166,
+   "style": "insideLeft",
+   "source": "https://www.fotmob.com/players/846033/vinicius-junior",
+   "note": "Senior club goals for Real Madrid and Flamengo; Brazil goals not included in this count.",
+   "goals": [
+    {
+     "type": "Final winner",
+     "vs": "Liverpool",
+     "comp": "Champions League Final",
+     "year": 2022,
+     "x": 40,
+     "y": 18,
+     "q": "Vinicius goal vs Liverpool Champions League final 2022",
+     "vid": "WvdGcYJDjPk",
+     "t": 0
+    },
+    {
+     "type": "Solo run",
+     "vs": "Manchester City",
+     "comp": "Champions League Semi-final",
+     "year": 2022,
+     "x": 32,
+     "y": 24,
+     "q": "Vinicius solo goal vs Man City 2022",
+     "vid": "0bg4wvctqfg",
+     "t": 0
+    },
+    {
+     "type": "Hat-trick goal",
+     "vs": "Borussia Dortmund",
+     "comp": "Champions League",
+     "year": 2024,
+     "x": 38,
+     "y": 22,
+     "q": "Vinicius hat trick vs Dortmund 2024",
+     "vid": "6dJ-3M_yoMw",
+     "t": 0
+    }
+   ],
+   "wiki": {
+    "mode": "player",
+    "page": "Vinícius Júnior"
+   },
+   "baseline": {
+    "club": 151,
+    "country": 19
+   }
+  },
+  {
+   "name": "Jude Bellingham",
+   "short": "Bellingham",
+   "country": "England",
+   "position": "Attacking midfielder",
+   "club": "Real Madrid",
+   "clubGoals": 81,
+   "countryGoals": 14,
+   "total": 95,
+   "style": "playmaker",
+   "source": "https://footipedia.com/Footipedia/bellingham-vs-musiala-career-goals-assists-stats-compared-post53/",
+   "note": "Senior official goals: 81 for clubs plus 14 for England.",
+   "goals": [
+    {
+     "type": "Bicycle kick",
+     "vs": "Slovakia",
+     "comp": "Euro 2024",
+     "year": 2024,
+     "x": 54,
+     "y": 20,
+     "q": "Bellingham bicycle kick vs Slovakia Euro 2024",
+     "vid": "yfbTTmvIGG0",
+     "t": 0
+    },
+    {
+     "type": "Late winner",
+     "vs": "Barcelona",
+     "comp": "La Liga",
+     "year": 2023,
+     "x": 52,
+     "y": 34,
+     "q": "Bellingham goal vs Barcelona 2023",
+     "vid": "mMK0UMuHsJs",
+     "t": 0
+    },
+    {
+     "type": "Chip",
+     "vs": "Manchester City",
+     "comp": "Champions League",
+     "year": 2021,
+     "x": 56,
+     "y": 24,
+     "q": "Bellingham goal vs Man City 2021 Dortmund",
+     "vid": "aenGX8cVFo0",
+     "t": 0
+    }
+   ],
+   "wiki": {
+    "mode": "player",
+    "page": "Jude Bellingham"
+   },
+   "baseline": {
+    "club": 83,
+    "country": 14
+   }
+  },
+  {
+   "name": "Lamine Yamal",
+   "short": "Yamal",
+   "country": "Spain",
+   "position": "Right wing",
+   "club": "Barcelona",
+   "clubGoals": 64,
+   "countryGoals": 11,
+   "total": 75,
+   "style": "insideRight",
+   "source": "https://goatnumbers.com/football/yamal-vs-messi/",
+   "note": "Senior official goals for Barcelona plus Spain's senior team.",
+   "goals": [
+    {
+     "type": "Curler",
+     "vs": "France",
+     "comp": "Euro 2024 Semi-final",
+     "year": 2024,
+     "x": 72,
+     "y": 38,
+     "q": "Lamine Yamal goal vs France Euro 2024",
+     "vid": "7fq5-PfVlCg",
+     "t": 0
+    },
+    {
+     "type": "Solo curler",
+     "vs": "Inter",
+     "comp": "Champions League Semi-final",
+     "year": 2025,
+     "x": 70,
+     "y": 30,
+     "q": "Lamine Yamal goal vs Inter 2025",
+     "vid": "ykQ8pi60B_k",
+     "t": 0
+    },
+    {
+     "type": "Title-winning curler",
+     "vs": "Espanyol",
+     "comp": "La Liga",
+     "year": 2025,
+     "x": 68,
+     "y": 34,
+     "q": "Lamine Yamal goal vs Espanyol 2025",
+     "vid": "dyhfB-6_FvI",
+     "t": 0
+    }
+   ],
+   "wiki": {
+    "mode": "player",
+    "page": "Lamine Yamal"
+   },
+   "baseline": {
+    "club": 64,
+    "country": 11
+   }
+  }
+ ]
 }
