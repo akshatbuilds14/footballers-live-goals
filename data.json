@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24",
+ "updatedAt": "2026-12-27",
  "sourceNote": "Goal totals auto-update daily via GitHub Actions from Wikipedia (List of footballers with 500 or more goals; individual career-statistics tables + infoboxes for the rest). Only increases are applied, so totals never go down.",
  "players": [
   {
@@ -500,9 +500,9 @@
    "country": "Norway",
    "position": "Striker",
    "club": "Manchester City",
-   "clubGoals": 318,
+   "clubGoals": 319,
    "countryGoals": 68,
-   "total": 386,
+   "total": 387,
    "style": "poacher",
    "source": "https://socerstreams.org/erling-haaland-goals-by-club/",
    "note": "Senior first-team goals only, as of 21 Dec 2026.",
@@ -546,7 +546,7 @@
     "page": "Erling Haaland"
    },
    "baseline": {
-    "club": 338,
+    "club": 339,
     "country": 68
    }
   },
